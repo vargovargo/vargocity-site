@@ -518,5 +518,25 @@
     "url": "https://www.frbsf.org/research-and-insights/publications/community-development-articles/2026/09/opportunity-for-alignment-oz-cra/",
     "citations": 0,
     "tags": ["policy", "finance"]
+  },
+  {
+    "id": "ha2026wildfire-acne",
+    "title": "Short-term exposure to wildfire air pollution is associated with increased clinic visits for acne vulgaris",
+    "authors": ["Alex Ha", "Raj P. Fadadu", "Barbara Grimes", "Jason Vargo", "Nicholas P. Jewell", "John R. Balmes", "Maria L. Wei"],
+    "year": 2026,
+    "venue": "JAAD International",
+    "url": "https://doi.org/10.1016/j.jdin.2026.11.005",
+    "citations": 0,
+    "tags": ["air-quality", "health"]
+  },
+  {
+    "id": "vargo2026oz-ppp",
+    "title": "How Public-Private Partnerships Can Leverage Opportunity Zones for Community Impact",
+    "authors": ["Jason Vargo"],
+    "year": 2026,
+    "venue": "Federal Reserve Bank of San Francisco Community Development Articles",
+    "url": "https://www.frbsf.org/research-and-insights/publications/community-development-articles/2026/12/how-public-private-partnerships-leverage-opportunity-zones/",
+    "citations": 0,
+    "tags": ["policy", "finance"]
   }
 ]
