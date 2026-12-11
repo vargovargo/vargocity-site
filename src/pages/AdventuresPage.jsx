@@ -10,6 +10,7 @@ import ElevationChart from '../components/adventures/ElevationChart'
 import PeakRegionList from '../components/adventures/PeakRegionList'
 import SierraNevadaReliefMap from '../components/adventures/SierraNevadaReliefMap'
 import WorldMap from '../components/adventures/WorldMap'
+import { Ascent3DOverlay } from '../components/adventures/Ascent3DButton'
 
 const tabs = [
   { id: 'peaks', label: 'Sierra Peaks' },
@@ -81,6 +82,9 @@ export default function AdventuresPage() {
           {peakView === 'map' && <SierraNevadaReliefMap />}
         </div>
       )}
+
+      {/* Opened by any "View in 3D" link, or directly by ?3d=<peak> */}
+      <Ascent3DOverlay />
 
       {tab === 'countries' && (
         <div>

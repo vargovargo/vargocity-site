@@ -3,6 +3,7 @@ import * as maplibregl from 'maplibre-gl'
 import mlcontour from 'maplibre-contour'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { climbedPeaks } from '../../data/spsUtils'
+import { ascent3dUrl } from '../../lib/ascent3dLinks'
 // MapLibre 6 ships its worker as a separate ES module; let Vite bundle it
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
@@ -166,6 +167,32 @@ export default function Ascent3DView({ peak, ascent, onClose }) {
     }
   })
   const [trackMissing, setTrackMissing] = useState(false)
+  const [shareState, setShareState] = useState(null) // null | 'copied' | 'failed'
+
+  // Tab title names the peak while the view is open
+  useEffect(() => {
+    const prev = document.title
+    document.title = `${peak.name} in 3D — vargocity`
+    return () => { document.title = prev }
+  }, [peak.name])
+
+  async function share() {
+    const url = ascent3dUrl(peak, ascent)
+    const title = `${peak.name} in 3D`
+    // Phones: the system share sheet. Desktop: copy to clipboard.
+    if (navigator.share && window.matchMedia?.('(pointer: coarse)').matches) {
+      try { await navigator.share({ title, url }) } catch { /* dismissed */ }
+      return
+    }
+    try {
+      await navigator.clipboard.writeText(url)
+      setShareState('copied')
+    } catch {
+      setShareState('failed')
+      window.prompt('Copy this link:', url)
+    }
+    setTimeout(() => setShareState(null), 2000)
+  }
 
   // Close on Escape; stop the page scrolling underneath
   useEffect(() => {
@@ -330,8 +357,18 @@ export default function Ascent3DView({ peak, ascent, onClose }) {
           </span>
         )}
         <button
-          onClick={onClose}
+          onClick={share}
           className="ml-auto"
+          aria-label="Share a link to this 3D view"
+          style={{
+            fontSize: 12, color: 'var(--c-text-body)', background: 'none',
+            border: '1px solid var(--c-border)', borderRadius: 3, padding: '3px 10px', cursor: 'pointer',
+          }}
+        >
+          {shareState === 'copied' ? 'Link copied' : 'Share'}
+        </button>
+        <button
+          onClick={onClose}
           aria-label="Close 3D view"
           style={{
             fontSize: 12, color: 'var(--c-text-body)', background: 'none',

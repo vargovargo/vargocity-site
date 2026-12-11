@@ -240,6 +240,8 @@ Ascent objects:
    node scripts/track-from-fit.js scripts/fit-imports/<file>.fit "Peak Name" ["Peak 2" ...]
    ```
    writes a simplified GPS route to `public/tracks/<activity_id>.geojson` and sets `ascent.track`. It doesn't touch the `strava` stats, so it's safe for older API-enriched ascents. The 3D view (`Ascent3DView.jsx`, MapLibre 6 + maplibre-contour, terrain from tiles.mapterhorn.com) loads lazily and only appears for ascents with a `track`. Add `?shade=standard|basic|combined|igor|multidirectional` to the URL to compare hillshade methods.
+
+   **Shareable links:** the open 3D view lives in the URL as `/adventures?3d=<peak-slug>` (e.g. `?3d=mount-humphreys`; `&date=YYYY-MM-DD` is added only when a peak has more than one ascent with a route). Helpers are in `src/lib/ascent3dLinks.js`; `<Ascent3DOverlay>` on the Adventures page renders it. Slugs come from peak names, so renaming a peak breaks old links.
 4. Photos: phone uploads are usually `.heic`, which Chrome and Firefox won't render. Swap the extension to `.jpg` in the Cloudinary URL and confirm with `curl -sI <url> | grep content-type` → `image/jpeg`.
 5. The home page peak counter and timeline update automatically — no other changes needed.
 
