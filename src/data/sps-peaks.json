@@ -4547,7 +4547,8 @@
                 "max_heart_rate": 162,
                 "sparkline_svg": "/strava/19016441323.svg",
                 "fetched_at": "2026-06-22"
-              }
+              },
+              "track": "/tracks/19016441323.geojson"
             }
           ],
           "lat": 37.2708,

@@ -130,21 +130,19 @@ function buildStyle(c, hillshadeMethod) {
   }
 }
 
+// Initial compass bearing (degrees) from point a to point b, both [lng, lat]
+function bearingBetween([lng1, lat1], [lng2, lat2]) {
+  const toRad = d => d * Math.PI / 180
+  const y = Math.sin(toRad(lng2 - lng1)) * Math.cos(toRad(lat2))
+  const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
+    Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lng2 - lng1))
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360
+}
+
 function formatDate(dateStr) {
   return new Date(dateStr + 'T12:00:00').toLocaleDateString('en-US', {
     month: 'long', day: 'numeric', year: 'numeric',
   })
-}
-
-function summitMarkerEl(name) {
-  const el = document.createElement('div')
-  el.setAttribute('aria-label', `${name} summit`)
-  el.style.cssText = `
-    width: 12px; height: 12px; border-radius: 50%;
-    background: var(--c-accent); border: 2px solid var(--c-surface);
-    box-shadow: 0 0 0 1px var(--c-text-muted);
-  `
-  return el
 }
 
 export default function Ascent3DView({ peak, ascent, onClose }) {
@@ -199,10 +197,6 @@ export default function Ascent3DView({ peak, ascent, onClose }) {
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
     map.addControl(new maplibregl.TerrainControl({ source: 'terrain', exaggeration: 1.3 }), 'top-right')
 
-    new maplibregl.Marker({ element: summitMarkerEl(peak.name) })
-      .setLngLat([peak.lng, peak.lat])
-      .addTo(map)
-
     // Slow orbit until the visitor touches the map (skipped for reduced motion)
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     function stopOrbit() {
@@ -244,10 +238,31 @@ export default function Ascent3DView({ peak, ascent, onClose }) {
         const [w, s, e, n] = track.bbox
         // Keep the summit in frame even if the track stops short of it
         const bounds = new maplibregl.LngLatBounds([w, s], [e, n]).extend([peak.lng, peak.lat])
-        map.fitBounds(bounds, { padding: 60, pitch: 62, bearing: map.getBearing(), duration: 0 })
+        // Look from the trailhead toward the summit: the climb as you saw it.
+        // Extra top padding because pitch foreshortens the far (summit) side.
+        const bearing = bearingBetween(track.geometry.coordinates[0], [peak.lng, peak.lat])
+        map.fitBounds(bounds, {
+          padding: { top: 140, bottom: 40, left: 60, right: 60 },
+          pitch: 62, bearing, duration: 0,
+        })
       } else {
         setTrackMissing(Boolean(ascent.track))
       }
+
+      // Summit dot as a map layer (not an HTML Marker) so it sits on the
+      // terrain surface rather than at sea level while tiles are loading
+      map.addSource('summit', {
+        type: 'geojson',
+        data: { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [peak.lng, peak.lat] } },
+      })
+      map.addLayer({
+        id: 'summit', type: 'circle', source: 'summit',
+        paint: {
+          'circle-radius': 6, 'circle-color': c.accent,
+          'circle-stroke-width': 2, 'circle-stroke-color': c.surface,
+          'circle-pitch-alignment': 'viewport',
+        },
+      })
 
       if (!reduceMotion) map.once('idle', () => { if (!cancelled) orbit() })
     })
