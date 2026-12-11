@@ -4082,7 +4082,8 @@
                   "url": "https://res.cloudinary.com/dbwkloipb/image/upload/v1787724100/IMG_6103_uvvmvp.jpg",
                   "caption": ""
                 }
-              ]
+              ],
+              "track": "/tracks/19902958815.geojson"
             }
           ],
           "lat": 37.14676,
@@ -4151,7 +4152,8 @@
                   "url": "https://res.cloudinary.com/dbwkloipb/image/upload/v1787723945/IMG_6068_jg8hls.jpg",
                   "caption": ""
                 }
-              ]
+              ],
+              "track": "/tracks/19902958815.geojson"
             }
           ],
           "lat": 37.15099,
@@ -4206,7 +4208,8 @@
                   "url": "https://res.cloudinary.com/dbwkloipb/image/upload/v1787723944/IMG_6152_ya0sld.jpg",
                   "caption": ""
                 }
-              ]
+              ],
+              "track": "/tracks/19902958815.geojson"
             }
           ],
           "lat": 37.13666,
@@ -6055,7 +6058,8 @@
                 "max_heart_rate": 175,
                 "sparkline_svg": "/strava/19016446998.svg",
                 "fetched_at": "2026-06-22"
-              }
+              },
+              "track": "/tracks/19016446998.geojson"
             }
           ],
           "lat": 37.8999,
@@ -6919,7 +6923,8 @@
                   "url": "https://res.cloudinary.com/dbwkloipb/image/upload/v1783660224/IMG_6259_km3ewk.jpg",
                   "caption": "Looking back at the ridge on our way down to Dicks Pass."
                 }
-              ]
+              ],
+              "track": "/tracks/19237901511.geojson"
             }
           ],
           "lat": 38.90049,
@@ -6978,7 +6983,8 @@
                   "url": "https://res.cloudinary.com/dbwkloipb/image/upload/v1783660618/IMG_5724_ht887f.jpg",
                   "caption": "Perfect spot for a refreshing swim on the descent."
                 }
-              ]
+              ],
+              "track": "/tracks/19237901511.geojson"
             }
           ],
           "lat": 38.90598,

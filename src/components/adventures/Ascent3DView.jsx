@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import mlcontour from 'maplibre-contour'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import { climbedPeaks } from '../../data/spsUtils'
 // MapLibre 6 ships its worker as a separate ES module; let Vite bundle it
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 
@@ -139,6 +140,15 @@ function bearingBetween([lng1, lat1], [lng2, lat2]) {
   return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360
 }
 
+// Other peaks summited on the same outing (they share the route file)
+function companionPeaks(peak, ascent) {
+  if (!ascent.track) return []
+  const seq = p => p.ascents.find(a => a.track === ascent.track)?.sequence ?? 0
+  return climbedPeaks
+    .filter(p => p.name !== peak.name && p.lat && p.lng && p.ascents.some(a => a.track === ascent.track))
+    .sort((a, b) => seq(a) - seq(b))
+}
+
 function formatDate(dateStr) {
   return new Date(dateStr + 'T12:00:00').toLocaleDateString('en-US', {
     month: 'long', day: 'numeric', year: 'numeric',
@@ -251,14 +261,25 @@ export default function Ascent3DView({ peak, ascent, onClose }) {
 
       // Summit dot as a map layer (not an HTML Marker) so it sits on the
       // terrain surface rather than at sea level while tiles are loading
+      // Multi-peak days: every summit of the outing gets a dot, this one larger
+      const summitPoint = (p, main) => ({
+        type: 'Feature', properties: { main }, geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
+      })
       map.addSource('summit', {
         type: 'geojson',
-        data: { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [peak.lng, peak.lat] } },
+        data: {
+          type: 'FeatureCollection',
+          features: [
+            ...companionPeaks(peak, ascent).map(p => summitPoint(p, false)),
+            summitPoint(peak, true),
+          ],
+        },
       })
       map.addLayer({
         id: 'summit', type: 'circle', source: 'summit',
         paint: {
-          'circle-radius': 6, 'circle-color': c.accent,
+          'circle-radius': ['case', ['get', 'main'], 6, 4],
+          'circle-color': c.accent,
           'circle-stroke-width': 2, 'circle-stroke-color': c.surface,
           'circle-pitch-alignment': 'viewport',
         },
@@ -281,6 +302,7 @@ export default function Ascent3DView({ peak, ascent, onClose }) {
   }, [peak, ascent, webglOk])
 
   const s = ascent.strava
+  const companions = companionPeaks(peak, ascent)
   return (
     <div
       role="dialog"
@@ -294,6 +316,11 @@ export default function Ascent3DView({ peak, ascent, onClose }) {
         style={{ borderBottom: '1px solid var(--c-border)' }}
       >
         <span style={{ fontSize: 15, fontWeight: 600, color: 'var(--c-text)' }}>{peak.name}</span>
+        {companions.length > 0 && (
+          <span style={{ fontSize: 12, color: 'var(--c-text-muted)' }}>
+            with {new Intl.ListFormat('en', { type: 'conjunction' }).format(companions.map(p => p.name))}
+          </span>
+        )}
         <span style={{ fontSize: 12, color: 'var(--c-text-muted)' }}>
           {parseInt(peak.elevation, 10).toLocaleString()} ft · {formatDate(ascent.date)}
         </span>
