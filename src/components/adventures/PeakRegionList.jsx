@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import spsData from '../../data/sps-peaks.json'
 import Lightbox from './Lightbox'
+import Ascent3DButton from './Ascent3DButton'
 
 function cdnAuto(url) {
   if (!url?.includes('cloudinary.com')) return url
@@ -158,6 +159,7 @@ export default function PeakRegionList() {
                         </span>
                       )}
                       <StravaLink url={ascent.strava_url} />
+                      <Ascent3DButton peak={selected} ascent={ascent} />
                     </div>
                     {ascent.strava?.sparkline_svg && (
                       <img

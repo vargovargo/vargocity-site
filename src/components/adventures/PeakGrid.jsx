@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { allAscents } from '../../data/spsUtils'
 import Lightbox from './Lightbox'
+import Ascent3DButton from './Ascent3DButton'
 
 function cdnAuto(url) {
   if (!url?.includes('cloudinary.com')) return url
@@ -117,8 +118,9 @@ export default function PeakGrid() {
                   />
                 )}
                 <StravaStats strava={ascent.strava} />
-                <div className="mt-auto pt-2">
+                <div className="mt-auto pt-2 flex items-center gap-3">
                   <StravaLink url={ascent.strava_url} />
+                  <Ascent3DButton peak={peak} ascent={ascent} />
                 </div>
               </div>
             </div>

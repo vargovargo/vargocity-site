@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { allAscents } from '../../data/spsUtils'
 import Lightbox from './Lightbox'
+import Ascent3DButton from './Ascent3DButton'
 
 function cdnAuto(url) {
   if (!url?.includes('cloudinary.com')) return url
@@ -113,6 +114,7 @@ export default function PeakTimeline() {
                     {peak.elevation.toLocaleString()} ft
                   </span>
                   <StravaLink url={ascent.strava_url} />
+                  <Ascent3DButton peak={peak} ascent={ascent} />
                   {ascent.strava?.sparkline_svg && (
                     <img
                       src={`${import.meta.env.BASE_URL}${ascent.strava.sparkline_svg.replace(/^\//, '')}`}

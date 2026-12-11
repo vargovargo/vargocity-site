@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { peaksByElevation, climbedPeaks } from '../../data/spsUtils'
 import Lightbox from './Lightbox'
+import Ascent3DButton from './Ascent3DButton'
 
 const climbedMap = new Map(climbedPeaks.map(p => [p.id, p]))
 
@@ -199,6 +200,7 @@ export default function ElevationChart() {
                         </p>
                       )}
                       <StravaDetail strava={ascent.strava} stravaUrl={ascent.strava_url} />
+                      <Ascent3DButton peak={peakData} ascent={ascent} />
                       <PhotoThumbs
                         photos={ascent.photos}
                         peakName={peak.name}
