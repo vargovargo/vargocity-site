@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import { climbedPeaks } from '../../data/spsUtils'
 import Lightbox from './Lightbox'
+import Ascent3DButton from './Ascent3DButton'
 
 // ── Projection constants — must match generate-sierra-hillshade.py ────────────
 const ZOOM = 8
@@ -419,6 +420,8 @@ export default function SierraNevadaReliefMap() {
                       Strava
                     </a>
                   )}
+
+                  <Ascent3DButton peak={selected} ascent={ascent} />
 
                   {ascent.photos?.length > 0 && (
                     <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>

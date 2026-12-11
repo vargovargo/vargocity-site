@@ -83,3 +83,73 @@ function catmullRomPath(pts, W, H, PAD) {
 }
 
 function fmt(n) { return Math.round(n * 10) / 10 }
+
+// ── GPS track → simplified GeoJSON (for the 3D ascent view) ──────────────────
+
+// Approximate metres between two [lng, lat] points (equirectangular; fine at hike scale)
+function metersBetween(a, b) {
+  const R = 6371000
+  const toRad = d => d * Math.PI / 180
+  const x = toRad(b[0] - a[0]) * Math.cos(toRad((a[1] + b[1]) / 2))
+  const y = toRad(b[1] - a[1])
+  return Math.sqrt(x * x + y * y) * R
+}
+
+// Perpendicular distance in metres from p to segment a–b
+function segmentDistance(p, a, b) {
+  const ab = metersBetween(a, b)
+  if (ab === 0) return metersBetween(p, a)
+  const ap = metersBetween(a, p)
+  const bp = metersBetween(b, p)
+  // Heron's formula: area → height
+  const s = (ab + ap + bp) / 2
+  const area = Math.sqrt(Math.max(0, s * (s - ab) * (s - ap) * (s - bp)))
+  return (2 * area) / ab
+}
+
+// Ramer–Douglas–Peucker, iterative so long tracks don't blow the stack
+export function simplifyLine(points, toleranceM = 4) {
+  if (points.length <= 2) return points.slice()
+  const keep = new Uint8Array(points.length)
+  keep[0] = keep[points.length - 1] = 1
+  const stack = [[0, points.length - 1]]
+  while (stack.length) {
+    const [start, end] = stack.pop()
+    let maxD = 0, idx = -1
+    for (let i = start + 1; i < end; i++) {
+      const d = segmentDistance(points[i], points[start], points[end])
+      if (d > maxD) { maxD = d; idx = i }
+    }
+    if (maxD > toleranceM && idx !== -1) {
+      keep[idx] = 1
+      stack.push([start, idx], [idx, end])
+    }
+  }
+  return points.filter((_, i) => keep[i])
+}
+
+/**
+ * Build a GeoJSON Feature from .fit records (fit-file-parser output: degrees, metres).
+ * Coordinates are [lng, lat, elevation_m]. Returns null when the file has no GPS.
+ */
+export function buildTrackGeoJSON(records, { toleranceM = 4 } = {}) {
+  const pts = (records || [])
+    .filter(r => typeof r.position_lat === 'number' && typeof r.position_long === 'number')
+    .map(r => [r.position_long, r.position_lat, r.enhanced_altitude ?? r.altitude ?? null])
+  if (pts.length < 2) return null
+
+  const coords = simplifyLine(pts, toleranceM).map(([lng, lat, ele]) => [
+    Math.round(lng * 1e5) / 1e5,
+    Math.round(lat * 1e5) / 1e5,
+    ...(typeof ele === 'number' ? [Math.round(ele)] : []),
+  ])
+
+  const lngs = coords.map(c => c[0])
+  const lats = coords.map(c => c[1])
+  return {
+    type: 'Feature',
+    bbox: [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)],
+    properties: { points_raw: pts.length, points: coords.length },
+    geometry: { type: 'LineString', coordinates: coords },
+  }
+}

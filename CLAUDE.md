@@ -235,8 +235,13 @@ Ascent objects:
    It reads the activity id **out of `strava_url`**, so step 1 must happen first — a peak with no `strava_url` is skipped.
 
    The `.fit` also carries the authoritative activity date (`sessions[0].start_time`), so there's no need to ask for it separately.
-3. Photos: phone uploads are usually `.heic`, which Chrome and Firefox won't render. Swap the extension to `.jpg` in the Cloudinary URL and confirm with `curl -sI <url> | grep content-type` → `image/jpeg`.
-4. The home page peak counter and timeline update automatically — no other changes needed.
+3. Route (optional, enables the "View in 3D" button — pilot as of 2026-12): from the same `.fit` file,
+   ```bash
+   node scripts/track-from-fit.js scripts/fit-imports/<file>.fit "Peak Name" ["Peak 2" ...]
+   ```
+   writes a simplified GPS route to `public/tracks/<activity_id>.geojson` and sets `ascent.track`. It doesn't touch the `strava` stats, so it's safe for older API-enriched ascents. The 3D view (`Ascent3DView.jsx`, MapLibre 6 + maplibre-contour, terrain from tiles.mapterhorn.com) loads lazily and only appears for ascents with a `track`. Add `?shade=standard|basic|combined|igor|multidirectional` to the URL to compare hillshade methods.
+4. Photos: phone uploads are usually `.heic`, which Chrome and Firefox won't render. Swap the extension to `.jpg` in the Cloudinary URL and confirm with `curl -sI <url> | grep content-type` → `image/jpeg`.
+5. The home page peak counter and timeline update automatically — no other changes needed.
 
 ## Deployment
 
