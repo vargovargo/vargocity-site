@@ -1299,7 +1299,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/12486404993.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/12486404993.geojson"
             }
           ],
           "lat": 36.65583,
@@ -3257,7 +3258,8 @@
                 "max_heart_rate": 133,
                 "sparkline_svg": "/strava/9733107765.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/9733107765.geojson"
             }
           ],
           "lat": 37.0704,
@@ -3706,7 +3708,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/12266940261.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/12266940261.geojson"
             }
           ],
           "lat": 37.09372,
@@ -3762,7 +3765,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/12266940261.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/12266940261.geojson"
             }
           ],
           "lat": 37.09418,
@@ -3808,7 +3812,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/12266940261.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/12266940261.geojson"
             }
           ],
           "lat": 37.1003,
@@ -4493,7 +4498,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/15576493897.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/15576493897.geojson"
             }
           ],
           "lat": 37.24243,
@@ -4959,7 +4965,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/12248711159.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/12248711159.geojson"
             }
           ],
           "lat": 37.36799,
@@ -5784,7 +5791,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/1876772547.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/1876772547.geojson"
             }
           ],
           "lat": 37.7677,
@@ -5844,7 +5852,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/15105946682.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/15105946682.geojson"
             }
           ],
           "lat": 37.8476,
@@ -6154,7 +6163,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/9877126448.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/9877126448.geojson"
             },
             {
               "date": "2024-07-16",
@@ -6187,7 +6197,8 @@
                 "max_heart_rate": 179,
                 "sparkline_svg": "/strava/11906993358.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/11906993358.geojson"
             }
           ],
           "lat": 37.9679,
@@ -6241,7 +6252,8 @@
                 "max_heart_rate": 135,
                 "sparkline_svg": "/strava/7830461222.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/7830461222.geojson"
             },
             {
               "date": "2025-07-26",
@@ -6266,7 +6278,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/15263743067.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/15263743067.geojson"
             }
           ],
           "lat": 37.98217,
@@ -6600,7 +6613,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/5874502788.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/5874502788.geojson"
             }
           ],
           "lat": 38.2062,
@@ -6759,7 +6773,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/14605951551.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/14605951551.geojson"
             }
           ],
           "lat": 38.6635,
@@ -6838,7 +6853,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/9996559552.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/9996559552.geojson"
             },
             {
               "date": "2025-07-06",
@@ -6859,7 +6875,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/15030632541.svg",
                 "fetched_at": "2026-03-08"
-              }
+              },
+              "track": "/tracks/15030632541.geojson"
             }
           ],
           "lat": 38.84501,
@@ -7091,7 +7108,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/11189833296.svg",
                 "fetched_at": "2026-05-21"
-              }
+              },
+              "track": "/tracks/11189833296.geojson"
             },
             {
               "date": "2021-04-28",
@@ -7120,7 +7138,8 @@
                 "max_heart_rate": null,
                 "sparkline_svg": "/strava/5210541407.svg",
                 "fetched_at": "2026-05-21"
-              }
+              },
+              "track": "/tracks/5210541407.geojson"
             }
           ],
           "lat": 39.36549,

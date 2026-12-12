@@ -153,3 +153,32 @@ export function buildTrackGeoJSON(records, { toleranceM = 4 } = {}) {
     geometry: { type: 'LineString', coordinates: coords },
   }
 }
+
+/**
+ * Parse GPX or TCX XML into fit-parser-shaped records
+ * ({ position_lat, position_long, altitude, timestamp }) so buildTrackGeoJSON
+ * works on them unchanged. Regex-based: both formats are flat enough, and it
+ * keeps the scripts dependency-free.
+ */
+export function parseTrackXML(xml) {
+  const num = s => (s == null ? undefined : Number(s))
+  const tag = (body, name) => body.match(new RegExp(`<(?:\\w+:)?${name}>([^<]*)</(?:\\w+:)?${name}>`))?.[1]
+
+  if (/<gpx[\s>]/.test(xml)) {
+    return [...xml.matchAll(/<trkpt\b([^>]*?)(?:\/>|>([\s\S]*?)<\/trkpt>)/g)].map(([, attrs, body = '']) => ({
+      position_lat: num(attrs.match(/\blat="([^"]+)"/)?.[1]),
+      position_long: num(attrs.match(/\blon="([^"]+)"/)?.[1]),
+      altitude: num(tag(body, 'ele')),
+      timestamp: tag(body, 'time'),
+    }))
+  }
+  if (/<TrainingCenterDatabase[\s>]/.test(xml)) {
+    return [...xml.matchAll(/<Trackpoint>([\s\S]*?)<\/Trackpoint>/g)].map(([, body]) => ({
+      position_lat: num(tag(body, 'LatitudeDegrees')),
+      position_long: num(tag(body, 'LongitudeDegrees')),
+      altitude: num(tag(body, 'AltitudeMeters')),
+      timestamp: tag(body, 'Time'),
+    }))
+  }
+  throw new Error('Not a GPX or TCX document')
+}
