@@ -253,7 +253,12 @@ Hosted on **Cloudflare Pages** at **vargo.city** (migrated from GitHub Pages Mar
 - Custom domains `vargo.city` and `www.vargo.city` are configured in Cloudflare Pages → Settings → Custom Domains
 - DNS is managed by Cloudflare (nameservers point to Cloudflare, not Porkbun) — both domains use a CNAME to `vargocity-site.pages.dev`
 - Do not touch Porkbun DNS — Cloudflare controls the records
-- **SPA routing**: `public/_redirects` was removed (Cloudflare rejected `/* /index.html 200` as an infinite loop). Instead, the build script copies `dist/index.html` → `dist/404.html` so Cloudflare serves the React app for unmatched routes
+- **SPA routing / the 404 problem**: every route except `/` returns **HTTP 404**. The build copies `dist/index.html` → `dist/404.html`, and Pages treats a `404.html` file as your custom 404 page — serving it *with a 404 status*. The React app boots inside that response, so it looks correct to a human and reads as Not Found to a crawler. This is working as designed; the mechanism cannot produce a 200.
+  - `/* /index.html 200` in `_redirects` is **still rejected by Cloudflare as an infinite loop** — retried and confirmed 2026-08-25, five months after the first attempt (`e009145`). Do not try a third time. Verified by: `/lab` returns the exact bytes of `/` with a 404 status, i.e. the 404.html fallback is serving it, not the rule.
+  - `not_found_handling: "single-page-application"` (which returns 200) is **Workers-only** and cannot be set on a Pages project.
+  - `_redirects` → `__spa-fallback.html` is [reported broken on Pages](https://github.com/remix-run/react-router/issues/13145) (yields a 308).
+  - **The fix is migrating to Workers static assets.** A domain attached to Pages cannot be added to a Worker ("already in use"), so the cutover is: deploy the Worker to `workers.dev`, verify, then DELETE the domain from Pages and POST the Workers route back-to-back via API. Expect a few seconds of downtime. Not yet done.
+- **Sitemap** is generated at build time by `scripts/generate-sitemap.js` from `src/content/blog/`. Do not hand-edit `public/sitemap.xml` — the hand-maintained version drifted to listing `/writing` routes five months after they became `/lab`. `npm run sitemap` regenerates; `node scripts/generate-sitemap.js --check` exits nonzero when stale.
 - `VITE_BASE_URL` is `/`; build command is `npm install --legacy-peer-deps && npm run build`; output dir is `dist`
 
 ## Writing section
